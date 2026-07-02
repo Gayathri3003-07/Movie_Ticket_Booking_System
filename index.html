@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>🎬 Movie Ticket Booking System</h2>
+
+    <label>Enter Age:</label>
+    <input type="number" id="age" placeholder="Enter your age">
+
+    <label>Number of Tickets:</label>
+    <input type="number" id="tickets" placeholder="Enter tickets">
+
+    <button onclick="calculatePrice()">Book Now</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculatePrice() {
+    let age = parseInt(document.getElementById("age").value);
+    let tickets = parseInt(document.getElementById("tickets").value);
+
+    if (isNaN(age) || isNaN(tickets) || tickets <= 0) {
+        document.getElementById("result").innerHTML =
+            "Please enter valid details!";
+        return;
+    }
+
+    let price;
+
+    if (age < 12) {
+        price = 100;
+    } else if (age >= 60) {
+        price = 120;
+    } else {
+        price = 200;
+    }
+
+    let total = price * tickets;
+
+    document.getElementById("result").innerHTML =
+        `<h3>Booking Successful!</h3>
+         <p>Price per Ticket: ₹${price}</p>
+         <p>Total Amount: ₹${total}</p>`;
+}
+</script>
+
+</body>
+</html>
